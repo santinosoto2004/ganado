@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Caravanas</title>
+  <link rel="stylesheet" href="ganado.css">
+</head>
+<body>
+
+<header>
+  <div class="logo-icon">🐄</div>
+  <div>
+    <h1>Control de Caravanas</h1>
+    <p>Comparación DICOSE vs Lector de campo</p>
+  </div>
+  <div class="badge-total" id="badgeTotal">— animales en DICOSE</div>
+</header>
+
+<main>
+
+  <!-- COLUMNA IZQUIERDA -->
+  <div class="columna-izq">
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-icon">📋</div>
+        <h2>Datos DICOSE</h2>
+        <span class="panel-hint">Copiá y pegá desde el navegador</span>
+      </div>
+      <div class="panel-body">
+        <p class="ayuda">Seleccioná toda la tabla en DICOSE con <kbd>Ctrl+A</kbd> → <kbd>Ctrl+C</kbd> y pegala acá.</p>
+        <textarea id="txtDicose" placeholder="Pegá el contenido copiado del DICOSE acá..."></textarea>
+        <div class="row-btns">
+          <button class="btn btn-verde" id="btnCargarDicose">Cargar tabla DICOSE</button>
+          <button class="btn btn-ghost" id="btnLimpiarDicose">Limpiar</button>
+        </div>
+        <div id="statsDicose" class="mini-stat oculto">
+          <span id="contDicose">0</span> animales cargados
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-icon">📡</div>
+        <h2>Archivo del lector</h2>
+        <span class="panel-hint">Pegá el contenido del .txt</span>
+      </div>
+      <div class="panel-body">
+        <p class="ayuda">Abrí el <strong>.txt</strong> del lector, <kbd>Ctrl+A</kbd> → <kbd>Ctrl+C</kbd> y pegalo acá.</p>
+        <textarea id="txtLector" placeholder="[|A0000000858000024561603|03062026|...|]"></textarea>
+        <div class="row-btns">
+          <button class="btn btn-verde" id="btnComparar">🔍 Comparar</button>
+          <button class="btn btn-ghost" id="btnReset">Limpiar todo</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="alertas"></div>
+
+  </div>
+
+  <!-- COLUMNA DERECHA -->
+  <div class="zona-tabla">
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num" id="statDicose">—</div>
+        <div class="stat-label">En DICOSE</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statLector">—</div>
+        <div class="stat-label">En lector</div>
+      </div>
+      <div class="stat-card verde">
+        <div class="stat-num" id="statCoinciden">—</div>
+        <div class="stat-label">Se repiten ✔️</div>
+      </div>
+      <div class="stat-card rojo">
+        <div class="stat-num" id="statAjenas">—</div>
+        <div class="stat-label">No se repiten ❌</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input class="search-input" id="buscador" type="text" placeholder="🔎  Buscar caravana...">
+      <select class="filtro-select" id="filtroTipo">
+        <option value="">Todos</option>
+        <option value="repite">Se repiten ✔️</option>
+        <option value="norepite">No se repiten ❌</option>
+        <option value="sincomparar">Sin comparar</option>
+      </select>
+    </div>
+
+    <div class="tabla-wrap">
+      <table id="tablaResultado">
+        <thead>
+          <tr>
+            <th>N° Caravana</th>
+            <th>Sexo</th>
+            <th>Edad</th>
+            <th>Errores DICOSE</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTabla">
+          <tr id="filaVacia">
+            <td colspan="5">Cargá los datos del DICOSE para comenzar.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tabla-footer">
+        <span id="footerConteo">Sin datos aún</span>
+        <span class="footer-marca">Sistema Ganadero v4.0</span>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<script src="ganado.js"></script>
+</body>
+</html>
